@@ -59,22 +59,33 @@ const gallery = document.querySelector("main");
 function arrangeGallery() {
   if (!photos.length) return;
   const style = getComputedStyle(gallery);
-  const columns = Number(style.columnCount);
+  const columns = Number(style.getPropertyValue("--columns"));
   const gap = parseFloat(style.columnGap);
   const width = (gallery.getBoundingClientRect().width - gap * (columns - 1)) / columns;
   const heights = Array(columns).fill(0);
   gallery.classList.add("arranged");
-  for (const link of photos) {
-    const img = link.querySelector("img");
+  for (const link of photos) link.style.width = width + "px";
+  // Measure in one pass so loaded photos and placeholders use the same layout.
+  const sizes = photos.map(link => link.getBoundingClientRect().height);
+  photos.forEach((link, index) => {
     const column = heights.indexOf(Math.min(...heights));
-    link.style.width = width + "px";
     link.style.left = column * (width + gap) + "px";
     link.style.top = heights[column] + "px";
-    heights[column] += width * Number(img.getAttribute("height")) / Number(img.getAttribute("width")) + gap;
-  }
+    heights[column] += sizes[index] + gap;
+  });
   gallery.style.height = Math.max(...heights) + "px";
 }
 
 layout.addEventListener("click", arrangeGallery);
-new ResizeObserver(arrangeGallery).observe(gallery);
+let pending = false;
+function scheduleLayout() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    arrangeGallery();
+  });
+}
+gallery.addEventListener("load", scheduleLayout, true);
+new ResizeObserver(scheduleLayout).observe(gallery);
 arrangeGallery();

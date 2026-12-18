@@ -52,7 +52,8 @@ address a {
 address a:hover { text-decoration-color: currentColor }
 main {
   --gap: clamp(8px, 1.2vw, 18px);
-  columns: 3;
+  --columns: 3;
+  columns: var(--columns);
   column-gap: var(--gap);
 }
 main a {
@@ -92,8 +93,8 @@ nav { margin: auto; gap: 24px; letter-spacing: .14em }
 header details { display: none }
 @media (max-width: 700px) {
   body { padding: 0 16px; background: white; color: black }
-  main { columns: 2; --gap: 16px }
-  main.single { columns: 1 }
+  main { --columns: 2; --gap: 16px }
+  main.single { --columns: 1 }
   header {
     position: sticky;
     top: 0;
@@ -133,5 +134,5 @@ header details { display: none }
 }
 header button[hidden] { display: none }
 
-main.arranged { position: relative }
+main.arranged { position: relative; columns: auto }
 main.arranged a { position: absolute; padding: 0 }

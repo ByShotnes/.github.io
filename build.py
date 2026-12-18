@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 from datetime import datetime
 from pathlib import Path
@@ -40,20 +41,24 @@ for path in Path('images').rglob('*'):
 cards = []
 for n, path in enumerate(sorted(paths, key=capture_order, reverse=True), 1):
     print(escape(str(path)))
+    key = sha256(path.read_bytes()).hexdigest()[:20]
     with Image.open(path) as source:
         photo = ImageOps.exif_transpose(source).convert('RGB')
         # Keep the RGB color profile without copying EXIF or GPS metadata.
         profile = source.info.get('icc_profile') if source.mode in ('RGB', 'RGBA') else None
         photo.info.clear()
         photo.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
-        photo.save(out / f'photos/{n}.webp', quality=88, icc_profile=profile)
+        photo.save(out / f'photos/{key}.webp', quality=88, icc_profile=profile)
         photo.thumbnail((900, 1200), Image.Resampling.LANCZOS)
-        photo.save(out / f'photos/{n}-small.webp', quality=82, icc_profile=profile)
-        cards.append(f'<a href="photos/{n}.webp"><img src="photos/{n}-small.webp" '
+        photo.save(out / f'photos/{key}-small.webp', quality=82, icc_profile=profile)
+        cards.append(f'<a href="photos/{key}.webp"><img src="photos/{key}-small.webp" '
                      f'width="{photo.width}" height="{photo.height}" loading="lazy" '
                      f'alt="SHOTnes, fotografi {n}"></a>')
 
 template = Path('index.html').read_text(encoding='utf-8')
+for asset in ('style.css', 'script.js'):
+    version = sha256((out / asset).read_bytes()).hexdigest()[:12]
+    template = template.replace(f'"{asset}"', f'"{asset}?v={version}"')
 gallery = '\n'.join(cards) or '<p>Ingen bilder ennå.</p>'
 (out / 'index.html').write_text(template.replace('<!-- gallery -->', gallery), encoding='utf-8')
 # Keep the current preview available until the entire build succeeds.
