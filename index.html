@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SHOTNES — Fotografi</title>
+  <title>SHOTnes – shot by Skotnes</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
@@ -11,16 +11,27 @@
   <header>
     <details>
       <summary aria-label="Meny"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3H19 M1 10H19 M1 17H19" stroke="currentColor" stroke-width="2"/></svg></summary>
-      <div><a href="#top">Til toppen</a><button id="random">Tilfeldig bilde</button></div>
+      <div><a href="#top">Til toppen</a><a href="#kontakt">Kontakt</a><button id="random">Tilfeldig bilde</button></div>
     </details>
-    <h1>SHOTNES</h1>
+    <div class="brand">
+      <h1>SHOT<span>nes</span></h1>
+      <p lang="en">shot by Skotnes</p>
+    </div>
     <details>
       <summary aria-label="Visningsvalg"><svg width="20" height="20" aria-hidden="true"><circle cx="2" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="18" cy="10" r="2"/></svg></summary>
       <div><button id="layout">Vis én kolonne</button></div>
     </details>
   </header>
   <main aria-label="Fotogalleri"><!-- gallery --></main>
-  <footer>© 2026 SHOTNES <a href="#top">Til toppen ↑</a></footer>
+  <section id="kontakt" aria-labelledby="contact-title">
+    <h2 id="contact-title">Kontakt</h2>
+    <address>
+      <a href="mailto:ida.skotnes23@gmail.com">ida.skotnes23@gmail.com</a>
+      <a href="https://www.instagram.com/idasskotnes/">Instagram</a>
+      <a href="https://www.linkedin.com/in/ida-seline-skotnes-5b4a2530b/">LinkedIn</a>
+    </address>
+  </section>
+  <footer>© 2026 SHOTnes <a href="#top">Til toppen ↑</a></footer>
   <dialog aria-label="Bildevisning">
     <button id="close" aria-label="Lukk" autofocus>×</button>
     <img alt="">

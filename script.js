@@ -11,6 +11,13 @@ function show(index) {
 }
 
 photos.forEach((link, index) => {
+  const thumbnail = link.querySelector("img");
+  function useFullSize() {
+    if (thumbnail.src !== link.href) thumbnail.src = link.href;
+  }
+  thumbnail.addEventListener("error", useFullSize, { once: true });
+  if (thumbnail.complete && !thumbnail.naturalWidth) useFullSize();
+
   link.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || !viewer.showModal) return;
     event.preventDefault();
@@ -46,3 +53,28 @@ layout.onclick = () => {
   const single = document.querySelector("main").classList.toggle("single");
   layout.textContent = single ? "Vis to kolonner" : "Vis én kolonne";
 };
+
+// Keep chronological reading order while preserving each photo's proportions.
+const gallery = document.querySelector("main");
+function arrangeGallery() {
+  if (!photos.length) return;
+  const style = getComputedStyle(gallery);
+  const columns = Number(style.columnCount);
+  const gap = parseFloat(style.columnGap);
+  const width = (gallery.getBoundingClientRect().width - gap * (columns - 1)) / columns;
+  const heights = Array(columns).fill(0);
+  gallery.classList.add("arranged");
+  for (const link of photos) {
+    const img = link.querySelector("img");
+    const column = heights.indexOf(Math.min(...heights));
+    link.style.width = width + "px";
+    link.style.left = column * (width + gap) + "px";
+    link.style.top = heights[column] + "px";
+    heights[column] += width * Number(img.getAttribute("height")) / Number(img.getAttribute("width")) + gap;
+  }
+  gallery.style.height = Math.max(...heights) + "px";
+}
+
+layout.addEventListener("click", arrangeGallery);
+new ResizeObserver(arrangeGallery).observe(gallery);
+arrangeGallery();

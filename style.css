@@ -7,15 +7,49 @@ body {
   color: #222;
   font: 12px Arial, sans-serif;
 }
-h1 {
-  margin: 0;
+.brand {
   padding: clamp(44px, 6vw, 92px) 0;
   text-align: center;
-  font-size: clamp(24px, 3vw, 36px);
-  font-weight: 400;
-  letter-spacing: .28em;
-  text-indent: .28em;
 }
+.brand p {
+  margin: 10px 0 0;
+  font: 13px/1.4 Arial, sans-serif;
+  letter-spacing: .14em;
+  color: #635f59;
+}
+h1 {
+  margin: 0;
+  font: 400 clamp(48px, 5vw, 72px)/1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+h1 span {
+  font-style: italic;
+  letter-spacing: -.055em;
+}
+#kontakt {
+  margin-top: clamp(28px, 5vw, 76px);
+  padding: clamp(40px, 6vw, 84px) 0;
+  border-block: 1px solid #26221c26;
+  text-align: center;
+}
+#kontakt h2 {
+  margin: 0 0 16px;
+  font: italic 400 clamp(32px, 3vw, 44px)/1.2 Georgia, serif;
+  letter-spacing: -.035em;
+}
+address {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 32px;
+  font: 14px/44px Arial, sans-serif;
+}
+address a {
+  color: inherit;
+  text-decoration-color: #99948e;
+  text-underline-offset: 5px;
+}
+address a:hover { text-decoration-color: currentColor }
 main {
   --gap: clamp(8px, 1.2vw, 18px);
   columns: 3;
@@ -71,7 +105,10 @@ header details { display: none }
     margin: 0 -16px;
     padding: 0 10px;
   }
-  h1 { padding: 0; font: 600 15px/44px -apple-system, sans-serif; letter-spacing: .04em; text-indent: 0 }
+  .brand { padding: 8px 0 }
+  .brand p { margin-top: 3px; font-size: 10px; letter-spacing: .09em }
+  address a:first-child { flex-basis: 100% }
+  h1 { font-size: 26px }
   header details { display: block; position: relative }
   summary { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; list-style: none }
   summary::-webkit-details-marker { display: none }
@@ -95,3 +132,6 @@ header details { display: none }
   }
 }
 header button[hidden] { display: none }
+
+main.arranged { position: relative }
+main.arranged a { position: absolute; padding: 0 }

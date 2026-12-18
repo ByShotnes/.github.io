@@ -6,7 +6,7 @@
 2. I GitHub Desktop velger du nettsidefilene, images, .gitignore, build.py, requirements.txt og .github/workflows/pages.yml. La løse bilder utenfor images være avkrysset bare hvis du vil dele dem.
 3. Velg Commit to main og Push origin. Under Actions → SHOTNES finner du kjøringen og lenken til siden når den er publisert.
 
-Legg til eller fjern bilder i images og gjenta commit og push. Undermapper støttes. Bildene sorteres etter filsti uten hensyn til store og små bokstaver. For animerte filer brukes første bilde.
+Legg til eller fjern bilder i images og gjenta commit og push. Undermapper støttes. Bildene sorteres fra nyest til eldst etter opptaksdato i EXIF, med digitaliseringsdato som reserve. For bilder uten EXIF-dato brukes opprettelsesdatoer fra Mac lagret i photo-dates.json. Bilder uten noen kjent dato kommer til slutt. Ved lik dato sorteres bildene etter filsti i omvendt alfabetisk rekkefølge. For animerte filer brukes første bilde.
 
 Bare _site publiseres på Pages. WebP-filene har ingen EXIF-data. I et offentlig repositorium kan alle likevel laste ned originalene med eventuelle GPS-data. Sjekk dem før du deler.
 
@@ -21,7 +21,7 @@ python3 -m venv .venv
 open _site/index.html
 ```
 
-Gjenta de to siste linjene etter endringer. Rediger kildefilene i rotmappen. Byggeskriptet sletter og lager _site på nytt hver gang.
+Gjenta de to siste linjene etter endringer. Rediger kildefilene i rotmappen. Byggeskriptet oppdaterer _site når alle bildene er klare.
 
 ## shotnes.no
 
