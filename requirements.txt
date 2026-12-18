@@ -1,0 +1,2 @@
+Pillow>=12.1,<13
+pillow-heif>=1,<2
